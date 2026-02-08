@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day!</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffcccb;
+            color: #f00;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 24px;
+            cursor: pointer;
+            background-color: #fff;
+            border: 2px solid #f00;
+            border-radius: 12px;
+        }
+    </style>
+    <script>
+        function teleport() {
+            const x = Math.floor(Math.random() * window.innerWidth);
+            const y = Math.floor(Math.random() * window.innerHeight);
+            document.getElementById('no-button').style.transform = `translate(${x}px, ${y}px)`;
+            document.body.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 75%)`;
+            createCelebratoryEffect();
+        }
+        function createCelebratoryEffect() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'absolute';
+            confetti.style.background = 'yellow';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.borderRadius = '50%';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = '0';
+            document.body.appendChild(confetti);
+            // Animate the confetti falling
+            setTimeout(() => {
+                confetti.style.transition = 'top 2s';
+                confetti.style.top = window.innerHeight + 'px';
+            }, 10);
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }
+    </script>
+</head>
+<body>
+    <h1>Happy Valentine's Day!</h1>
+    <button id="no-button" onclick="teleport()">No</button>
+</body>
+</html>
